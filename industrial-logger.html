@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داده‌بردار صنعتی هوشمند | نوآفرین پیشگامان هوشمند</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (localStorage.getItem("site-theme") === "light") {
+            document.documentElement.classList.remove("dark");
+        }
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef4ff',
+                            100: '#d9e6ff',
+                            200: '#bcd2ff',
+                            300: '#8eb4ff',
+                            400: '#598aff',
+                            500: '#3360ff',
+                            600: '#1d3ef5',
+                            700: '#172ee1',
+                            800: '#1a29b6',
+                            900: '#1c2a8f',
+                        },
+                        dark: '#0b1020',
+                        darker: '#070b16',
+                    },
+                },
+            },
+        };
+        document.querySelectorAll(".tilt-card").forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+                const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+                card.style.setProperty("--mx", `${x}px`);
+                card.style.setProperty("--my", `${y}px`);
+                card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+            });
+            card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+        });
+        (function () {
+            const cursor = document.getElementById("techCursor");
+            if (!cursor || !window.matchMedia("(pointer: fine)").matches) return;
+            let cx = 0, cy = 0, tx = 0, ty = 0;
+            window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; });
+            document.querySelectorAll("a, button").forEach(el => {
+                el.addEventListener("mouseenter", () => cursor.classList.add("active"));
+                el.addEventListener("mouseleave", () => cursor.classList.remove("active"));
+            });
+            function moveCursor() { cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; cursor.style.left = cx + "px"; cursor.style.top = cy + "px"; requestAnimationFrame(moveCursor); }
+            moveCursor();
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        ::selection { background: #3360ff; color: #fff; }
+        .gradient-text {
+            background: linear-gradient(90deg, #598aff, #8eb4ff, #3360ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(51,96,255,0.06) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(51,96,255,0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        html { scroll-behavior: smooth; }
+        .tilt-card { position: relative; transform-style: preserve-3d; transition: transform 0.2s ease-out, box-shadow 0.3s ease; }
+        .tilt-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), rgba(89, 138, 255, 0.16), transparent 60%); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 2; }
+        .tilt-card:hover::before { opacity: 1; }
+        .tilt-card:hover { box-shadow: 0 22px 45px -12px rgba(51, 96, 255, 0.4); }
+        .hud-scan { position: relative; }
+        .hud-scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #598aff, #00e5ff, transparent); box-shadow: 0 0 12px #598aff; animation: hudScanLine 2.4s linear infinite; pointer-events: none; }
+        @keyframes hudScanLine { 0% { top: 0%; } 100% { top: 100%; } }
+        .hud-corner { position: absolute; width: 16px; height: 16px; border-color: rgba(89, 138, 255, 0.85); pointer-events: none; z-index: 3; }
+        .hud-tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+        .hud-tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+        .hud-bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+        .hud-br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+        #techCursor { position: fixed; width: 28px; height: 28px; border: 1.5px solid rgba(89, 138, 255, 0.75); border-radius: 9999px; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; display: none; }
+        #techCursor.active { width: 44px; height: 44px; border-color: #3360ff; background-color: rgba(51, 96, 255, 0.08); }
+        @media (pointer: fine) { #techCursor { display: block; } }
+    </style>
+</head>
+<div id="techCursor"></div>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark dark:text-gray-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-dark/80 backdrop-blur-lg border-b border-slate-200 dark:border-white/10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="images/logo.png" alt="لوگوی نوآفرین" class="h-10 w-10 object-contain rounded-full">
+                    <span class="font-bold text-lg gradient-text">نوآفرین پیشگامان هوشمند</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html#home" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خانه</a>
+                    <a href="index.html#products" class="text-brand-600 dark:text-brand-300 transition">محصولات</a>
+                    <a href="index.html#services" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خدمات</a>
+                    <a href="index.html#contact" class="hover:text-brand-600 dark:hover:text-brand-300 transition">تماس با ما</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="themeToggle" type="button" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-yellow-300 transition" aria-label="تغییر تم روز و شب" title="تغییر تم">
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
+                    </button>
+                    <a href="index.html#contact" class="hidden md:inline-flex items-center px-5 py-2 bg-brand-500 hover:bg-brand-400 text-white rounded-full text-sm font-semibold transition shadow-lg shadow-brand-500/30">
+                        درخواست مشاوره
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PRODUCT DETAIL ================= -->
+    <main class="pt-28 pb-20 grid-bg min-h-screen">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="index.html#products" class="inline-flex items-center gap-2 text-sm text-brand-600 dark:text-brand-300 hover:underline mb-8">
+                <i class="fa-solid fa-arrow-right"></i> بازگشت به لیست محصولات
+            </a>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-darker border border-slate-200 dark:border-white/10 shadow-2xl p-4">
+                    <div id="productSlider" class="relative h-[380px] rounded-2xl overflow-hidden">
+                        <img src="images/industrial-logger.png" alt="داده‌بردار صنعتی هوشمند - نمای ۱" class="slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100">
+                        <img src="images/industrial-logger.png" alt="داده‌بردار صنعتی هوشمند - نمای ۲" class="slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+                        <img src="images/industrial-logger.png" alt="داده‌بردار صنعتی هوشمند - نمای ۳" class="slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+                    </div>
+                    <button id="prevSlide" type="button" aria-label="تصویر قبلی" class="absolute left-7 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-brand-500 text-white flex items-center justify-center transition backdrop-blur-sm">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button id="nextSlide" type="button" aria-label="تصویر بعدی" class="absolute right-7 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-brand-500 text-white flex items-center justify-center transition backdrop-blur-sm">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <div id="sliderDots" class="absolute bottom-7 left-1/2 -translate-x-1/2 flex gap-2"></div>
+                </div>
+                <div>
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/10 border border-brand-500/30 rounded-full text-sm text-brand-600 dark:text-brand-300 font-medium mb-4">
+                        <i class="fa-solid fa-microchip"></i> اتوماسیون و اینترنت اشیا
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black mb-4">داده‌بردار صنعتی هوشمند</h1>
+                    <p class="text-lg font-medium text-brand-600 dark:text-brand-200 mb-6">قلب تپنده اتوماسیون صنعتی و پایش لحظه‌ای خطوط تولید</p>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed mb-8">داده‌بردار صنعتی هوشمند برای پایش پیوسته وضعیت دستگاه‌ها، توان مصرفی و راندمان خطوط تولید طراحی شده است. این سیستم با قابلیت تنظیم هشدارهای هوشمند و ارتباط در بستر شبکه محلی، زیرساختی مطمئن برای نگهداری و تعمیرات پیشگیرانه (PM) فراهم می‌کند.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="index.html#contact" class="inline-flex items-center gap-2 px-7 py-3 bg-brand-500 hover:bg-brand-400 text-white rounded-full font-semibold transition shadow-lg shadow-brand-500/30">
+                            <i class="fa-solid fa-headset"></i> استعلام قیمت و مشاوره
+                        </a>
+                        <button type="button" class="inline-flex items-center gap-2 px-7 py-3 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-gray-200 border border-slate-300 dark:border-white/20 rounded-full font-semibold transition">
+                            <i class="fa-solid fa-file-arrow-down"></i> دانلود کاتالوگ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Features -->
+                <div class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8 tilt-card">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300">
+                            <i class="fa-solid fa-list-check"></i>
+                        </span>
+                        ویژگی‌های کلیدی
+                    </h2>
+                    <ul class="space-y-4 text-slate-700 dark:text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-300 mt-1"></i><span>ارتباط در بستر شبکه محلی و پنل لایو تحت وب</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-300 mt-1"></i><span>ایمن در برابر نویزهای شدید صنعتی (EMI/EMC)</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-300 mt-1"></i><span>قابلیت تعریف آلارم و هشدارهای هوشمند لحظه‌ای</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-300 mt-1"></i><span>پشتیبانی از سنسورهای متنوع دما، جریان، فشار و لرزش</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-300 mt-1"></i><span>نصب آسان در تابلوهای برق و خطوط تولید</span></li>
+                    </ul>
+                </div>
+
+                <!-- Applications -->
+                <div class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8 tilt-card">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300">
+                            <i class="fa-solid fa-industry"></i>
+                        </span>
+                        کاربردها
+                    </h2>
+                    <ul class="space-y-4 text-slate-700 dark:text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-caret-left text-brand-600 dark:text-brand-300 mt-1"></i><span>نگهداری و تعمیرات پیشگیرانه (PM) ماشین‌آلات صنعتی</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-caret-left text-brand-600 dark:text-brand-300 mt-1"></i><span>پایش مصرف انرژی و راندمان خطوط تولید</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-caret-left text-brand-600 dark:text-brand-300 mt-1"></i><span>ثبت تاریخچه عملکرد تجهیزات برای عیب‌یابی سریع</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-caret-left text-brand-600 dark:text-brand-300 mt-1"></i><span>اتصال کارخانه‌ها به داشبوردهای مانیتورینگ مرکزی</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-darker py-8 text-center text-sm text-slate-500 dark:text-gray-500">
+        © ۱۴۰۳ نوآفرین پیشگامان هوشمند. تمامی حقوق محفوظ است.
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcon() {
+            themeIcon.className = htmlEl.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('site-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+    </script>
+    <script>
+        // Product Slideshow
+        (function () {
+            const slides = document.querySelectorAll(".slide-img");
+            const dotsContainer = document.getElementById("sliderDots");
+            const prevBtn = document.getElementById("prevSlide");
+            const nextBtn = document.getElementById("nextSlide");
+            if (!slides.length) return;
+            let idx = 0;
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "w-2.5 h-2.5 rounded-full transition " + (i === 0 ? "bg-brand-500 w-6" : "bg-white/60");
+                dot.addEventListener("click", () => showSlide(i));
+                dotsContainer.appendChild(dot);
+            });
+
+            function showSlide(n) {
+                idx = (n + slides.length) % slides.length;
+                slides.forEach((s, i) => {
+                    s.classList.toggle("opacity-100", i === idx);
+                    s.classList.toggle("opacity-0", i !== idx);
+                });
+                Array.from(dotsContainer.children).forEach((d, i) => {
+                    d.className = "w-2.5 h-2.5 rounded-full transition " + (i === idx ? "bg-brand-500 w-6" : "bg-white/60");
+                });
+            }
+            prevBtn.addEventListener("click", () => showSlide(idx - 1));
+            nextBtn.addEventListener("click", () => showSlide(idx + 1));
+        })();
+    </script>
+</body>
+</html>
