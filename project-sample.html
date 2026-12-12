@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نمونه صفحه معرفی پروژه‌های نوآفرین پیشگامان هوشمند">
+    <meta name="robots" content="noindex">
+    <title>پروژه نمونه | نوآفرین پیشگامان هوشمند</title>
+    <script>if (localStorage.getItem('site-theme') === 'light') document.documentElement.classList.remove('dark');</script>
+    <link rel="preload" href="assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>.gradient-text{background:linear-gradient(90deg,#598aff,#8eb4ff,#3360ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark dark:text-gray-100 antialiased">
+    <nav class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-dark/80 backdrop-blur-lg border-b border-slate-200 dark:border-white/10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/images/logo.webp" alt="لوگوی نوآفرین" class="h-10 w-10 object-contain rounded-full">
+                    <span class="font-bold text-lg gradient-text">نوآفرین پیشگامان هوشمند</span>
+                </a>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html#home" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خانه</a>
+                    <a href="index.html#products" class="hover:text-brand-600 dark:hover:text-brand-300 transition">محصولات</a>
+                    <a hidden href="index.html#projects" class="text-brand-600 dark:text-brand-300 transition">پروژه‌ها</a>
+                    <a href="index.html#services" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خدمات</a>
+                    <a href="index.html#contact" class="hover:text-brand-600 dark:hover:text-brand-300 transition">تماس با ما</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="themeToggle" type="button" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-yellow-300 transition" aria-label="تغییر تم روز و شب" title="تغییر تم">
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
+                    </button>
+                    <a href="index.html#contact" class="hidden lg:inline-flex items-center px-5 py-2 bg-brand-500 hover:bg-brand-400 text-white rounded-full text-sm font-semibold transition shadow-lg shadow-brand-500/30">
+                        درخواست مشاوره
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm text-brand-600 dark:text-brand-300 hover:underline mb-8"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> بازگشت به صفحه اصلی</a>
+        <div class="rounded-2xl bg-brand-500/10 border border-brand-500/30 p-6 mb-8 text-brand-600 dark:text-brand-300">این صفحه یک نمونه نمایشی است و اطلاعات آن باید با مشخصات پروژه واقعی جایگزین شود.</div>
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <section class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8">
+                    <span class="text-sm text-brand-600 dark:text-brand-300 font-semibold">پروژه نمونه</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-4 mb-6">عنوان پروژه</h1>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">در این بخش، هدف پروژه، نیاز کارفرما و راهکاری که تیم نوآفرین ارائه داده است را شرح دهید.</p>
+                </section>
+                <section class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8">
+                    <h2 class="text-2xl font-bold mb-4">شرح پروژه</h2>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">مسئله اصلی، مراحل طراحی و اجرا، و نتیجه پروژه را اینجا توضیح دهید.</p>
+                </section>
+                <section class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8">
+                    <h2 class="text-2xl font-bold mb-4">ویژگی‌ها و دستاوردها</h2>
+                    <ul class="space-y-3 text-slate-600 dark:text-gray-400"><li>ویژگی یا دستاورد اول پروژه</li><li>ویژگی یا دستاورد دوم پروژه</li><li>ویژگی یا دستاورد سوم پروژه</li></ul>
+                </section>
+            </div>
+            <aside class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8">
+                <h2 class="text-xl font-bold mb-6">اطلاعات پروژه</h2>
+                <dl class="space-y-5"><div><dt class="text-sm text-slate-500 dark:text-gray-400">کارفرما</dt><dd class="font-semibold mt-1">نام شرکت یا سازمان</dd></div><div><dt class="text-sm text-slate-500 dark:text-gray-400">حوزه فعالیت</dt><dd class="font-semibold mt-1">حوزه پروژه</dd></div><div><dt class="text-sm text-slate-500 dark:text-gray-400">سال اجرا</dt><dd class="font-semibold mt-1">سال پروژه</dd></div><div><dt class="text-sm text-slate-500 dark:text-gray-400">خدمات ارائه‌شده</dt><dd class="font-semibold mt-1">نوع خدمات</dd></div></dl>
+                <a href="index.html#contact" class="inline-flex items-center gap-2 mt-8 px-5 py-3 bg-brand-500 hover:bg-brand-400 text-white rounded-full font-semibold transition"><i class="fa-solid fa-headset" aria-hidden="true"></i> مشاوره درباره پروژه</a>
+            </aside>
+        </div>
+    </main>
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-darker py-10 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div><a href="index.html" class="font-bold gradient-text">نوآفرین پیشگامان هوشمند</a><p class="text-slate-600 dark:text-gray-400 leading-relaxed mt-4">همیشه یک راه حل وجود دارد. ما با خلاقیت و دانش، آینده را می‌سازیم.</p></div>
+                <div><h4 class="font-bold mb-4">دسترسی سریع</h4><div class="space-y-2 text-slate-600 dark:text-gray-400"><div><a href="index.html#products" class="hover:text-brand-600 dark:hover:text-brand-300 transition">محصولات</a></div><div hidden><a href="index.html#projects" class="hover:text-brand-600 dark:hover:text-brand-300 transition">پروژه‌ها</a></div><div><a href="index.html#services" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خدمات</a></div><div><a href="index.html#contact" class="hover:text-brand-600 dark:hover:text-brand-300 transition">تماس با ما</a></div></div></div>
+                <div><h4 class="font-bold mb-4">راه‌های ارتباطی</h4><div class="space-y-3 text-slate-600 dark:text-gray-400"><div><i class="fa-solid fa-envelope ml-2" aria-hidden="true"></i><a href="mailto:info@noafarinco.ir" dir="ltr" class="hover:text-brand-600 dark:hover:text-brand-300 transition">info@noafarinco.ir</a></div><div><i class="fa-solid fa-location-dot ml-2" aria-hidden="true"></i>تهران، ایران</div><div><i class="fa-solid fa-globe ml-2" aria-hidden="true"></i><a href="https://noafarinco.ir" dir="ltr" class="hover:text-brand-600 dark:hover:text-brand-300 transition">noafarinco.ir</a></div><div class="flex flex-wrap gap-3"><a href="https://bale.ai" class="hover:text-brand-600 dark:hover:text-brand-300 transition">بله (نمونه)</a><a href="https://eitaa.com" class="hover:text-brand-600 dark:hover:text-brand-300 transition">ایتا (نمونه)</a></div></div></div>
+            </div>
+            <div class="pt-6 border-t border-slate-200 dark:border-white/10 text-center text-slate-500 dark:text-gray-500">© ۱۴۰۳ نوآفرین پیشگامان هوشمند. تمامی حقوق محفوظ است.</div>
+        </div>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        function updateThemeIcon() { themeIcon.className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; }
+        updateThemeIcon();
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('site-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+@font-face{font-family:Vazirmatn;src:url('../fonts/vazirmatn.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+html{scroll-padding-top:5rem}
+:focus-visible{outline:3px solid #598aff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1!important;transform:none!important}#spaceCanvas,#techCursor{display:none!important}}
+@media (max-width:400px){nav .gradient-text{font-size:.9rem}nav .gap-3{gap:.5rem}}
+.service-card{position:relative;overflow:hidden}
+.service-card::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,#3360ff,#8eb4ff)}
+.service-card:hover{box-shadow:0 18px 40px -24px rgba(51,96,255,.45)}
+.service-list{display:grid;gap:.625rem;margin-top:1.5rem}
+.service-list li{align-items:flex-start;border-radius:.75rem;padding:.75rem;background:rgba(89,138,255,.07);line-height:1.8}
+.service-list i{flex-shrink:0;margin-top:.3rem}
+@media (max-width:400px){nav a.font-bold{font-size:.85rem}nav a.font-bold img{width:2rem;height:2rem}#customers .grid>div{padding:1rem .5rem}}

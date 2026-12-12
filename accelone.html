@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شتاب‌سنج AccelOne | نوآفرین پیشگامان هوشمند</title>
+    <script>
+        if (localStorage.getItem("site-theme") === "light") {
+            document.documentElement.classList.remove("dark");
+        }
+        document.querySelectorAll(".tilt-card").forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+                const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+                card.style.setProperty("--mx", `${x}px`);
+                card.style.setProperty("--my", `${y}px`);
+                card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+            });
+            card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+        });
+        (function () {
+            const cursor = document.getElementById("techCursor");
+            if (!cursor || !window.matchMedia("(pointer: fine)").matches) return;
+            let cx = 0, cy = 0, tx = 0, ty = 0;
+            window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; });
+            document.querySelectorAll("a, button").forEach(el => {
+                el.addEventListener("mouseenter", () => cursor.classList.add("active"));
+                el.addEventListener("mouseleave", () => cursor.classList.remove("active"));
+            });
+            function moveCursor() { cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; cursor.style.left = cx + "px"; cursor.style.top = cy + "px"; requestAnimationFrame(moveCursor); }
+            moveCursor();
+        })();
+    </script>
+    <link rel="preload" href="assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        ::selection { background: #3360ff; color: #fff; }
+        .gradient-text {
+            background: linear-gradient(90deg, #598aff, #8eb4ff, #3360ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(51,96,255,0.06) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(51,96,255,0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        html { scroll-behavior: smooth; }
+        .tilt-card { position: relative; transform-style: preserve-3d; transition: transform 0.2s ease-out, box-shadow 0.3s ease; }
+        .tilt-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), rgba(89, 138, 255, 0.16), transparent 60%); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 2; }
+        .tilt-card:hover::before { opacity: 1; }
+        .tilt-card:hover { box-shadow: 0 22px 45px -12px rgba(51, 96, 255, 0.4); }
+        .hud-scan { position: relative; }
+        .hud-scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #598aff, #00e5ff, transparent); box-shadow: 0 0 12px #598aff; animation: hudScanLine 2.4s linear infinite; pointer-events: none; }
+        @keyframes hudScanLine { 0% { top: 0%; } 100% { top: 100%; } }
+        .hud-corner { position: absolute; width: 16px; height: 16px; border-color: rgba(89, 138, 255, 0.85); pointer-events: none; z-index: 3; }
+        .hud-tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+        .hud-tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+        .hud-bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+        .hud-br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+        #techCursor { position: fixed; width: 28px; height: 28px; border: 1.5px solid rgba(89, 138, 255, 0.75); border-radius: 9999px; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; display: none; }
+        #techCursor.active { width: 44px; height: 44px; border-color: #3360ff; background-color: rgba(51, 96, 255, 0.08); }
+        @media (pointer: fine) { #techCursor { display: block; } }
+    </style>
+</head>
+<div id="techCursor"></div>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark dark:text-gray-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-dark/80 backdrop-blur-lg border-b border-slate-200 dark:border-white/10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/images/logo.webp" alt="لوگوی نوآفرین" class="h-10 w-10 object-contain rounded-full">
+                    <span class="font-bold text-lg gradient-text">نوآفرین پیشگامان هوشمند</span>
+                </a>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html#home" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خانه</a>
+                    <a href="index.html#products" class="text-brand-600 dark:text-brand-300 transition">محصولات</a>
+                    <a href="index.html#services" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خدمات</a>
+                    <a href="index.html#contact" class="hover:text-brand-600 dark:hover:text-brand-300 transition">تماس با ما</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="themeToggle" type="button" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-yellow-300 transition" aria-label="تغییر تم روز و شب" title="تغییر تم">
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
+                    </button>
+                    <a href="index.html#contact" class="hidden lg:inline-flex items-center px-5 py-2 bg-brand-500 hover:bg-brand-400 text-white rounded-full text-sm font-semibold transition shadow-lg shadow-brand-500/30">
+                        درخواست مشاوره
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PRODUCT DETAIL ================= -->
+    <main class="pt-28 pb-20 grid-bg min-h-screen">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="index.html#products" class="inline-flex items-center gap-2 text-sm text-brand-600 dark:text-brand-300 hover:underline mb-8">
+                <i class="fa-solid fa-arrow-right"></i> بازگشت به لیست محصولات
+            </a>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-darker border border-slate-200 dark:border-white/10 shadow-2xl p-4">
+                    <div id="productSlider" class="relative h-64 sm:h-[380px] rounded-2xl overflow-hidden">
+                        <img src="assets/images/accelone.webp" alt="شتاب‌سنج AccelOne - نمای ۱" class="slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100">
+                    </div>
+                </div>
+                <div>
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/10 border border-brand-500/30 rounded-full text-sm text-brand-600 dark:text-brand-300 font-medium mb-4">
+                        <i class="fa-solid fa-microchip"></i> سنسور و داده‌برداری
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black mb-4">شتاب‌سنج AccelOne</h1>
+                    <p class="text-lg font-medium text-brand-600 dark:text-brand-200 mb-6">ثبت شتاب و ضربه‌های ناگهانی تا 100G با پنل پایش تحت وب</p>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed mb-8">AccelOne دستگاهی قابل‌حمل برای اندازه‌گیری و ثبت شتاب سه‌محوره تا 100g است. با نرخ نمونه‌برداری ۸۰۰ هرتز، نمایشگر رنگی و پنل تحت وب در شبکه وای‌فای داخلی، می‌توان داده‌های آزمون را بدون نیاز به اینترنت مشاهده و بررسی کرد.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button type="button" disabled aria-describedby="catalog-status" class="inline-flex items-center gap-2 px-7 py-3 bg-brand-500 text-white rounded-full font-semibold opacity-60 cursor-not-allowed"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> دانلود کاتالوگ</button>
+                        <p id="catalog-status" class="text-sm text-slate-600 dark:text-gray-400">کاتالوگ به‌زودی در دسترس قرار می‌گیرد.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-4">درباره شتاب‌سنج AccelOne</h2>
+                <div class="space-y-4 text-slate-600 dark:text-gray-400 leading-relaxed">
+                    <p>AccelOne یک دستگاه صنعتی قابل‌حمل برای اندازه‌گیری، ثبت و بررسی شتاب است. حسگر داخلی آن شتاب را در سه محور و تا دامنه 100g اندازه می‌گیرد. نرخ نمونه‌برداری ۸۰۰ هرتز و پردازش بلادرنگ به ثبت رویدادهای دینامیکی، از جمله ضربه‌ها و تغییرات شتاب در طول آزمون، کمک می‌کنند.</p>
+                    <p>این دستگاه برای کاربردهایی مانند پایش ضربه و ارتعاش در تجهیزات صنعتی، بررسی وضعیت ماشین‌آلات و سازه‌ها و محاسبه شتاب در آزمون سقوط آزاد قابل استفاده است. برای به‌دست‌آوردن داده‌های مناسب، دستگاه باید متناسب با هدف آزمون روی سطحی پایدار و با پایه یا بست محکم نصب شود.</p>
+                    <p><strong class="text-slate-900 dark:text-gray-100">دسترسی محلی و مشاهده آزمون:</strong> گوشی، تبلت یا رایانه به شبکه وای‌فای داخلی دستگاه متصل می‌شود و کاربر بدون نیاز به اینترنت به پنل اختصاصی آن در مرورگر دسترسی پیدا می‌کند. داشبورد مقدار شتاب بیشینه، تعداد نمونه‌ها، مدت آزمون و نمودار زنده شتاب برحسب زمان را نشان می‌دهد. نمایشگر رنگی و نشانگرهای دستگاه نیز اطلاعاتی مانند وضعیت اتصال و باتری را در اختیار کاربر می‌گذارند.</p>
+                    <p><strong class="text-slate-900 dark:text-gray-100">ذخیره‌سازی و گزارش:</strong> ظرفیت هر آزمون پیوسته ۴۰۰۰ رکورد است و اطلاعات در حافظه داخلی دستگاه نگهداری می‌شوند. پنل وب امکان مشاهده ۱۰ رکورد آخر و دریافت خروجی PDF از تاریخچه را فراهم می‌کند. پس از ثبت آزمون یازدهم، قدیمی‌ترین رکورد به‌طور خودکار حذف می‌شود.</p>
+                    <p>برای بررسی تناسب دستگاه با شرایط آزمون و دریافت اطلاعات بیشتر، از طریق بخش تماس با ما با تیم نوآفرین در ارتباط باشید.</p>
+                </div>
+            </section>
+
+            <section aria-labelledby="features-title">
+                <h2 id="features-title" class="text-2xl font-bold mb-3">مشخصات فنی</h2>
+                <p class="text-slate-600 dark:text-gray-400 leading-relaxed mb-6">امکانات AccelOne برای ثبت و بررسی شتاب و ضربه.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-arrows-up-down-left-right" aria-hidden="true"></i></span><h3 class="font-bold text-lg">اندازه‌گیری سه‌محوره</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">حسگر صنعتی سه‌محوره با دامنه اندازه‌گیری تا 100g.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span><h3 class="font-bold text-lg">نمونه‌برداری و پردازش</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">نرخ نمونه‌برداری ۸۰۰ هرتز و پردازنده ۳۲ بیتی ۷۲ مگاهرتزی با پردازش بلادرنگ.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-database" aria-hidden="true"></i></span><h3 class="font-bold text-lg">ظرفیت ثبت داده</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">۴۰۰۰ رکورد در هر آزمون پیوسته و نگهداری ۱۰ آزمون آخر در حافظه داخلی.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span><h3 class="font-bold text-lg">وای‌فای و پنل وب</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">اتصال محلی به پنل، مشاهده نمودار زنده و دریافت خروجی PDF از تاریخچه.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-battery-full" aria-hidden="true"></i></span><h3 class="font-bold text-lg">باتری و شارژ</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">باتری لیتیومی قابل‌شارژ با درگاه شارژ Type-C.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-display" aria-hidden="true"></i></span><h3 class="font-bold text-lg">نمایشگر و ساعت</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">نمایشگر تمام‌رنگی، نشانگرهای وضعیت و ساعت با تقویم شمسی و باتری پشتیبان.</p></article>
+                </div>
+            </section>
+            <section class="mt-12" aria-labelledby="applications-title">
+                <h2 id="applications-title" class="text-2xl font-bold mb-3">کاربردهای AccelOne</h2>
+                <p class="text-slate-600 dark:text-gray-400 leading-relaxed mb-6">از آزمون محصول تا پایش ضربه و ارتعاش، داده‌ها را دقیق‌تر بررسی کنید.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-box" aria-hidden="true"></i></span><h3 class="font-bold text-lg">آزمون سقوط و بسته‌بندی</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">ثبت ضربه‌های واردشده هنگام سقوط برای بررسی عملکرد بسته‌بندی صنعتی.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-truck" aria-hidden="true"></i></span><h3 class="font-bold text-lg">حمل تجهیزات حساس</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">پایش ضربه و لرزش وارد بر تجهیزات حساس در مسیر حمل‌ونقل.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span><h3 class="font-bold text-lg">تحلیل ارتعاشات</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">بررسی ارتعاشات سازه‌ها و ماشین‌آلات با استفاده از داده‌های شتاب.</p></article>
+                    <article class="rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-6"><div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-300 text-lg"><i class="fa-solid fa-flask" aria-hidden="true"></i></span><h3 class="font-bold text-lg">تحقیق و توسعه</h3></div><p class="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">ثبت داده‌های ضربه و شتاب برای آزمون‌های آزمایشگاهی و پروژه‌های تحقیقاتی.</p></article>
+                </div>
+            </section>
+            <section hidden class="mt-12 rounded-2xl bg-white dark:bg-darker border border-slate-200 dark:border-white/10 p-8" aria-labelledby="product-customers-title">
+                <h2 id="product-customers-title" class="text-2xl font-bold mb-3">خریداران این محصول</h2>
+                <p class="text-slate-600 dark:text-gray-400 leading-relaxed mb-6">محل نمایش لوگوی خریداران شتاب‌سنج AccelOne.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm text-slate-500 dark:text-gray-400">
+                    <div class="rounded-xl bg-slate-50 dark:bg-dark border border-slate-200 dark:border-white/10 p-6">جای لوگوی خریدار</div>
+                    <div class="rounded-xl bg-slate-50 dark:bg-dark border border-slate-200 dark:border-white/10 p-6">جای لوگوی خریدار</div>
+                    <div class="rounded-xl bg-slate-50 dark:bg-dark border border-slate-200 dark:border-white/10 p-6">جای لوگوی خریدار</div>
+                    <div class="rounded-xl bg-slate-50 dark:bg-dark border border-slate-200 dark:border-white/10 p-6">جای لوگوی خریدار</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-darker py-10 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div><a href="index.html" class="font-bold gradient-text">نوآفرین پیشگامان هوشمند</a><p class="text-slate-600 dark:text-gray-400 leading-relaxed mt-4">همیشه یک راه حل وجود دارد. ما با خلاقیت و دانش، آینده را می‌سازیم.</p></div>
+                <div><h4 class="font-bold mb-4">دسترسی سریع</h4><div class="space-y-2 text-slate-600 dark:text-gray-400"><div><a href="index.html#products" class="hover:text-brand-600 dark:hover:text-brand-300 transition">محصولات</a></div><div hidden><a href="index.html#projects" class="hover:text-brand-600 dark:hover:text-brand-300 transition">پروژه‌ها</a></div><div><a href="index.html#services" class="hover:text-brand-600 dark:hover:text-brand-300 transition">خدمات</a></div><div><a href="index.html#contact" class="hover:text-brand-600 dark:hover:text-brand-300 transition">تماس با ما</a></div></div></div>
+                <div><h4 class="font-bold mb-4">راه‌های ارتباطی</h4><div class="space-y-3 text-slate-600 dark:text-gray-400"><div><i class="fa-solid fa-envelope ml-2" aria-hidden="true"></i><a href="mailto:info@noafarinco.ir" dir="ltr" class="hover:text-brand-600 dark:hover:text-brand-300 transition">info@noafarinco.ir</a></div><div><i class="fa-solid fa-location-dot ml-2" aria-hidden="true"></i>تهران، ایران</div><div><i class="fa-solid fa-globe ml-2" aria-hidden="true"></i><a href="https://noafarinco.ir" dir="ltr" class="hover:text-brand-600 dark:hover:text-brand-300 transition">noafarinco.ir</a></div><div class="flex flex-wrap gap-3"><a href="https://bale.ai" class="hover:text-brand-600 dark:hover:text-brand-300 transition">بله (نمونه)</a><a href="https://eitaa.com" class="hover:text-brand-600 dark:hover:text-brand-300 transition">ایتا (نمونه)</a></div></div></div>
+            </div>
+            <div class="pt-6 border-t border-slate-200 dark:border-white/10 text-center text-slate-500 dark:text-gray-500">© ۱۴۰۳ نوآفرین پیشگامان هوشمند. تمامی حقوق محفوظ است.</div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcon() {
+            themeIcon.className = htmlEl.classList.contains('dark') ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('site-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+    </script>
+</body>
+</html>
